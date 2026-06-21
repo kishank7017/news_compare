@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+OLD/
+news_comparison_app/
+.DS_Store

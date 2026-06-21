@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coverage Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">Coverage Analysis</span>
+      <span class="brand-sub">How different outlets report the same story</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <section class="intake card">
+    <form id="compare-form" autocomplete="off">
+      <input
+        id="story-input"
+        type="text"
+        name="story"
+        placeholder="Enter a story, e.g. India Pakistan ceasefire"
+        required
+      >
+      <button type="submit" id="submit-btn">Compare coverage</button>
+    </form>
+    <label class="toggle-row">
+      <input type="checkbox" id="indian-only-toggle" checked>
+      <span>Indian outlets only</span>
+    </label>
+  </section>
+
+  <section id="status" class="status" hidden></section>
+
+  <section id="results" class="results" hidden>
+
+    <section class="results-section">
+      <div class="section-heading">
+        <h2>Sentiment overview</h2>
+        <p class="section-sub">How each outlet's tone leans, from negative to positive</p>
+      </div>
+      <div id="sentiment-grid" class="sentiment-grid"></div>
+    </section>
+
+    <section class="results-section">
+      <div class="section-heading">
+        <h2>Shared facts</h2>
+        <p class="section-sub">What every outlet agrees on</p>
+      </div>
+      <ul id="shared-facts" class="fact-list"></ul>
+    </section>
+
+    <div class="two-col">
+      <section class="results-section">
+        <div class="section-heading">
+          <h2>Framing differences</h2>
+          <p class="section-sub">Where tone or angle diverges</p>
+        </div>
+        <div id="framing-cards" class="note-grid"></div>
+      </section>
+
+      <section class="results-section">
+        <div class="section-heading">
+          <h2>Emphasis &amp; omissions</h2>
+          <p class="section-sub">What's led with, or left out</p>
+        </div>
+        <div id="emphasis-cards" class="note-grid"></div>
+      </section>
+    </div>
+
+    <section class="results-section">
+      <div class="section-heading">
+        <h2>Source articles</h2>
+      </div>
+      <table class="source-table">
+        <thead>
+          <tr>
+            <th>Outlet</th>
+            <th>Headline</th>
+            <th>Published</th>
+          </tr>
+        </thead>
+        <tbody id="source-table-body"></tbody>
+      </table>
+    </section>
+
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
